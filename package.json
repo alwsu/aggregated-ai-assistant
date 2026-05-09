@@ -1,0 +1,43 @@
+{
+  "name": "aggregate-ai",
+  "version": "1.0.0",
+  "description": "Aggregate AI Desktop App",
+  "main": "main.js",
+  "author": "Aggregate AI",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.aggregate-ai.app",
+    "productName": "Aggregate AI",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles/**",
+      "assets/**",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.8.1",
+    "electron-packager": "^17.1.2"
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://www.doubao.com https://doubao.com https://chat.deepseek.com https://deepseek.com https://tongyi.aliyun.com https://qianwen.aliyun.com https://yuanbao.tencent.com https://gemini.google.com https://chatgpt.com https://chat.openai.com; style-src 'self' 'unsafe-inline'; font-src 'self' https:;" />
+  <title>Aggregate AI</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- 启动加载过渡 -->
+  <div id="splash">
+    <div class="splash-inner">
+      <div class="splash-logo">Aggregate AI</div>
+      <div class="splash-spinner">
+        <div class="spinner-ring"></div>
+      </div>
+      <div class="splash-text">正在加载…</div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+      <div class="navbar-brand">Aggregate AI</div>
+      <div class="navbar-controls">
+        <button class="ctrl-btn" id="btn-back" title="后退">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-forward" title="前进">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-reload" title="刷新">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 8A5.5 5.5 0 1 1 8 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="navbar-menu">
+        <button class="navbar-item active" data-tab="pane-doubao">
+          <img class="nav-icon" src="./assets/doubao-icon.png" alt="豆包" /> 豆包
+        </button>
+        <button class="navbar-item" data-tab="pane-deepseek">
+          <img class="nav-icon" src="./assets/deepseek-icon.svg" alt="DeepSeek" /> DeepSeek
+        </button>
+        <button class="navbar-item" data-tab="pane-qwen">
+          <img class="nav-icon" src="./assets/qwen-icon.svg" alt="千问" /> 千问
+        </button>
+        <button class="navbar-item" data-tab="pane-yuanbao">
+          <img class="nav-icon" src="./assets/yuanbao-icon.png" alt="元宝" /> 元宝
+        </button>
+        <button class="navbar-item" data-tab="pane-gemini">
+          <img class="nav-icon" src="./assets/gemini-icon.svg" alt="Gemini" /> Gemini
+        </button>
+        <button class="navbar-item" data-tab="pane-chatgpt">
+          <img class="nav-icon" src="./assets/chatgpt-icon.svg" alt="ChatGPT" /> ChatGPT
+        </button>
+        <button class="navbar-item" data-tab="pane-settings">
+          <span class="icon">⚙️</span> 设置
+        </button>
+      </div>
+    </nav>
+
+    <!-- 内容区域 -->
+    <main class="content">
+      <div id="pane-doubao" class="tab-pane active">
+        <webview
+          id="webview-doubao"
+          partition="persist:doubao"
+          src="https://www.doubao.com/chat/"
+          allowpopups
+        ></webview>
+      </div>
+      <div id="pane-deepseek" class="tab-pane">
+        <webview
+          id="webview-deepseek"
+          partition="persist:deepseek"
+          src="https://chat.deepseek.com"
+          allowpopups
+        ></webview>
+      </div>
+      <div id="pane-qwen" class="tab-pane">
+        <webview
+          id="webview-qwen"
+          partition="persist:qwen"
+          src="https://tongyi.aliyun.com/qianwen/"
+          allowpopups
+        ></webview>
+      </div>
+      <div id="pane-yuanbao" class="tab-pane">
+        <webview
+          id="webview-yuanbao"
+          partition="persist:yuanbao"
+          src="https://yuanbao.tencent.com/chat/"
+          allowpopups
+        ></webview>
+      </div>
+      <div id="pane-gemini" class="tab-pane">
+        <webview
+          id="webview-gemini"
+          partition="persist:gemini"
+          src="https://gemini.google.com/app"
+          allowpopups
+        ></webview>
+      </div>
+      <div id="pane-chatgpt" class="tab-pane">
+        <webview
+          id="webview-chatgpt"
+          partition="persist:chatgpt"
+          src="https://chatgpt.com"
+          allowpopups
+        ></webview>
+      </div>
+      <div id="pane-settings" class="tab-pane has-padding">
+        <div class="placeholder-card">
+          <h2>设置</h2>
+          <div class="setting-row">
+            <label class="setting-label">默认启动页</label>
+            <select id="default-tab" class="setting-select">
+              <option value="">无（记住上次）</option>
+              <option value="pane-doubao">豆包</option>
+              <option value="pane-deepseek">DeepSeek</option>
+              <option value="pane-qwen">千问</option>
+              <option value="pane-yuanbao">元宝</option>
+              <option value="pane-gemini">Gemini</option>
+              <option value="pane-chatgpt">ChatGPT</option>
+            </select>
+          </div>
+          <button id="btn-save-settings" class="setting-save-btn">保存设置</button>
+          <div id="save-toast" class="setting-toast">已保存</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./renderer.js"></script>
+  <script>setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('hide');setTimeout(function(){s.remove()},500)}},800)</script>
+</body>
+</html>

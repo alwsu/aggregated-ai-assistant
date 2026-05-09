@@ -1,0 +1,16 @@
+<html>
+<head>
+<title>404 Not Found</title>
+</head>
+<body>
+<h1>404 Not Found</h1>
+<ul>
+<li>Code: NoSuchKey</li>
+<li>Message: The specified key does not exist.</li>
+<li>RequestId: 0000019E0A6E6C1B900FE8F51684C5DF</li>
+<li>HostId: 6ZtXl0CjVpkR4lDonQqszxO3jvI0ZZr21rVchreoeKHEVtde3+/MIC8bQdISmCBb</li>
+<li>Key: media/logo-icon.png</li>
+</ul>
+<hr/>
+</body>
+</html>
